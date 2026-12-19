@@ -12,9 +12,11 @@ import {
   type SearchSuggestionItem,
 } from "@/components/SerialSearchBar";
 import { getFileDownloadUrl, PUBLIC_CONFIG } from "@/lib/stellar";
+import { useI18n } from "@/lib/i18n";
 import { useWallet } from "@/lib/wallet-context";
 
 export default function ServiceCenterPage() {
+  const { t } = useI18n();
   const { session, connectRoleKeypair, signContractAction } = useWallet();
   const [claims, setClaims] = useState<ServiceClaimItem[]>([
     {
@@ -213,11 +215,8 @@ export default function ServiceCenterPage() {
     <div className="mx-auto max-w-5xl px-4 py-10 space-y-6 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Authorized Service Center Queue</h1>
-          <p className="text-sm text-slate-600">
-            Validate unit warranty eligibility on-chain and anchor signed diagnostic report hashes to
-            Soroban.
-          </p>
+          <h1 className="text-2xl font-bold text-slate-900">{t("service.queueTitle")}</h1>
+          <p className="text-sm text-slate-600">{t("service.queueSubtitle")}</p>
         </div>
         {!session && (
           <button
@@ -225,7 +224,7 @@ export default function ServiceCenterPage() {
             onClick={() => void connectRoleKeypair("service")}
             className="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
           >
-            Connect Service Center Signer
+            {t("service.connectSigner")}
           </button>
         )}
       </div>
@@ -242,7 +241,7 @@ export default function ServiceCenterPage() {
           onChange={(e) => setSelectedBrand(e.target.value)}
           className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700"
         >
-          <option value="all">All Authorized Brands</option>
+          <option value="all">{t("service.allBrands")}</option>
           {authorizedBrands.map((brand) => (
             <option key={brand} value={brand}>
               {brand}
@@ -258,7 +257,7 @@ export default function ServiceCenterPage() {
               : "border-slate-300 bg-white text-slate-700"
           }`}
         >
-          {showPendingOnly ? "Pending Queue Only" : "Showing All Claims"}
+          {showPendingOnly ? t("service.pendingOnly") : t("service.allClaims")}
         </button>
       </div>
 
@@ -271,7 +270,7 @@ export default function ServiceCenterPage() {
       <div className="space-y-4">
         {filteredClaims.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-            No matching warranty claims in queue.
+            {t("service.emptyQueue")}
           </div>
         ) : (
           filteredClaims.map((claim) => (
@@ -309,7 +308,7 @@ export default function ServiceCenterPage() {
                       onClick={() => setActiveClaim(claim)}
                       className="rounded-xl bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
                     >
-                      Inspect &amp; Resolve
+                      {t("service.inspectResolve")}
                     </button>
                   )}
                 </div>
@@ -327,7 +326,7 @@ export default function ServiceCenterPage() {
                       rel="noreferrer"
                       className="font-semibold text-blue-600 hover:underline"
                     >
-                      Download Diagnostic Report
+                      {t("service.downloadReport")}
                     </a>
                   )}
                 </div>
