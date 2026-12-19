@@ -52,3 +52,14 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/*
+Resolved ExternalSecret target secret name
+*/}}
+{{- define "veritag.externalSecretName" -}}
+{{- if .Values.externalSecrets.targetSecretName }}
+{{- .Values.externalSecrets.targetSecretName }}
+{{- else }}
+{{- printf "%s-secrets" (include "veritag.fullname" .) }}
+{{- end }}
+{{- end }}
